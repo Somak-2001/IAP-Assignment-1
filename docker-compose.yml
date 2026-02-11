@@ -1,0 +1,35 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  server1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    environment:
+      SERVER_ID: server-1
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      TLS_CERT: /app/certs/server.crt
+      TLS_KEY: /app/certs/server.key
+    depends_on:
+      - redis
+    ports:
+      - "5000:5000"
+
+  server2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    environment:
+      SERVER_ID: server-2
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      TLS_CERT: /app/certs/server.crt
+      TLS_KEY: /app/certs/server.key
+    depends_on:
+      - redis
+    ports:
+      - "5001:5000"
